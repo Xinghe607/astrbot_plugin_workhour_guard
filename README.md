@@ -1,6 +1,6 @@
 # 工作日高峰限流（astrbot_plugin_workhour_guard）
 
-工作日高峰时段直接回一句话，不调用大模型，帮你省 token。节假日走中国大陆法定节假日日历，周末和调休都算得清；时段、提示语、紧急额度都能在 WebUI 里改。
+工作日高峰时段直接回一句话，不调用大模型，帮你省 token。节假日走中国大陆法定节假日日历，周末和调休都算得清；时段、提示语、紧急额度都能在 WebUI 里改，帮你避开高峰的大额用量消耗。
 
 ## 功能
 
@@ -153,11 +153,11 @@ A：不用，设置页保存后立即生效；只有改插件代码才需要重�
 帮我从 https://github.com/Xinghe607/astrbot_plugin_workhour_guard 安装 astrbot_plugin_workhour_guard 插件到 AstrBot 的 data/plugins/ 目录并启用
 ```
 
-Agent 会 clone 仓库、放进插件目录、重载插件。
+Agent会自动安装完成。
 
 **方式三：手动安装**
 
-1. 下载本仓库：GitHub 页面点 **Code → Download ZIP**，或 `git clone https://github.com/Xinghe607/astrbot_plugin_workhour_guard`。
+1. 下载Releases的最新插件包
 2. 把解压出的 `astrbot_plugin_workhour_guard` 目录整个放进 `AstrBot/data/plugins/`。
 3. 重启 AstrBot（或在 WebUI「插件管理」里启用）。
 4. 打开「插件页 → 工作日高峰限流」调整设置。
@@ -167,3 +167,6 @@ Agent 会 clone 仓库、放进插件目录、重载插件。
 ## 许可
 
 MIT
+
+## 作者声明
+本插件完全开源，由作者本人，DeepSeek V4.1 Flash，Xing4.1-Preview共同编写。
