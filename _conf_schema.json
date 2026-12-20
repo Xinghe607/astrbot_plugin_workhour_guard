@@ -1,0 +1,128 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用限流",
+    "default": true
+  },
+  "message": {
+    "type": "string",
+    "description": "拦截时回复的话（时段没单独设置提示语时用这句）",
+    "default": "现在是工作日高峰时段，Token昂贵，建议在本日0:00-9:00或18:00-24:00使用哦"
+  },
+  "windows": {
+    "type": "list",
+    "description": "拦截时段。每项={start,end,days,message}；days=workday 仅工作日，everyday 每天都生效；message 可留空。",
+    "items": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "description": "开始时间 HH:MM"
+        },
+        "end": {
+          "type": "string",
+          "description": "结束时间 HH:MM"
+        },
+        "days": {
+          "type": "string",
+          "description": "workday 或 everyday"
+        },
+        "message": {
+          "type": "string",
+          "description": "该时段的提示语，留空用全局提示语"
+        }
+      }
+    },
+    "default": [
+      {
+        "start": "09:00",
+        "end": "12:00",
+        "days": "workday",
+        "message": ""
+      },
+      {
+        "start": "14:00",
+        "end": "18:00",
+        "days": "workday",
+        "message": ""
+      }
+    ]
+  },
+  "preset": {
+    "type": "string",
+    "description": "当前使用的预设名（custom 表示自定义）",
+    "default": "deepseek"
+  },
+  "timezone": {
+    "type": "string",
+    "description": "判断工作日和时段用的时区",
+    "default": "Asia/Shanghai"
+  },
+  "allow_admins": {
+    "type": "bool",
+    "description": "管理员不受限流影响（方便调试）",
+    "default": true
+  },
+  "makeup_weekends_count_as_workday": {
+    "type": "bool",
+    "description": "调休补班的周末也算工作日（默认不算）",
+    "default": false
+  },
+  "test_force_block": {
+    "type": "bool",
+    "description": "调试用：无视时间一律拦截（测完记得关）",
+    "default": false
+  },
+  "emergency": {
+    "type": "object",
+    "description": "限流时段内的临时紧急对话",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "允许紧急对话",
+        "default": true
+      },
+      "command": {
+        "type": "string",
+        "description": "解锁指令（发送「/<指令>」即可）",
+        "default": "紧急对话"
+      },
+      "token_cap": {
+        "type": "int",
+        "description": "解锁后的 token 上限，用满自动恢复限流",
+        "default": 1000000
+      },
+      "admin_only": {
+        "type": "bool",
+        "description": "只有管理员能开紧急对话",
+        "default": true
+      },
+      "message_unlocked": {
+        "type": "string",
+        "description": "解锁成功提示，{cap} 会被替换成额度",
+        "default": "好，给你开了临时紧急通道，这次额度 {cap} tokens，用满自动回到限流。"
+      },
+      "message_exhausted": {
+        "type": "string",
+        "description": "额度用尽提示，{cap} 会被替换成额度",
+        "default": "紧急通道的 {cap} tokens 用完了，已经恢复到高峰限流。"
+      },
+      "message_already": {
+        "type": "string",
+        "description": "重复解锁提示，{remain} 会被替换成剩余额度",
+        "default": "紧急通道已经开着呢，剩余约 {remain} tokens。"
+      },
+      "message_denied": {
+        "type": "string",
+        "description": "非管理员尝试解锁时的提示",
+        "default": "紧急通道只有管理员能开。"
+      }
+    },
+    "default": {
+      "enabled": true,
+      "command": "紧急对话",
+      "token_cap": 1000000,
+      "admin_only": true
+    }
+  }
+}
