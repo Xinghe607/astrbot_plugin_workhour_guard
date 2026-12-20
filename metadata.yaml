@@ -1,8 +1,8 @@
-name: astrbot_plugin_workhour_guard
+﻿name: astrbot_plugin_workhour_guard
 display_name: 工作日高峰限流
 desc: 在中国大陆法定节假日和周末以外的工作日，按可配置的高峰时段拦截对话，直接回复提示语，不调用大模型省 token。支持时段预设、每段自定义提示语、以及限流时段内的临时紧急对话额度。
 short_desc: 工作日上班时段直接回提示语，省钱
-version: 1.1.0
+version: 1.0.0
 author: lead
 repo: ""
 astrbot_version: ">=4.29,<5"
