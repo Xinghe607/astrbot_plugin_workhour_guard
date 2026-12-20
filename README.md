@@ -14,7 +14,7 @@
   | `office` 全天办公时段 | 工作日 09:00–18:00 |
   | `evening` 晚间高峰 | 每天 19:00–23:00（不看节假日） |
 - **逐段提示语**：每个时段可以单独写一句回复；留空就用全局提示语。
-- **紧急对话（v1.1.0 新增）**：限流时段内用指令临时解锁，默认上限 100 万 token，从解锁那一刻开始计，用满自动恢复限流。
+- **紧急对话（v1.1.0 新增）**：限流时段内用指令临时解锁，默认上限 20 万 token，从解锁那一刻开始计，用满自动恢复限流。
 - **可视化设置页**：AstrBot「插件页」里的「工作日高峰限流」视图，能改时段、套预设、改提示语、改紧急额度和话术。
 - **管理指令**：`/workhour` 查看状态，`/workhour reload` 强制刷新节假日缓存。
 
@@ -71,7 +71,7 @@
 /紧急对话
 ```
 
-机器人回复“好，给你开了临时紧急通道，这次额度 1,000,000 tokens”，随后该会话的对话正常走模型。额度按**该会话从解锁时刻起**的 token 用量累计（输入未命中缓存 + 输入命中缓存 + 输出，取自 AstrBot 的 `chat_usage` 表），每 20 秒巡检一次，用满后自动收回并通知会话。
+机器人回复“好，给你开了临时紧急通道，这次额度 200,000 tokens”，随后该会话的对话正常走模型。额度按**该会话从解锁时刻起**的 token 用量累计（输入未命中缓存 + 输入命中缓存 + 输出，取自 AstrBot 的 `chat_usage` 表），每 20 秒巡检一次，用满后自动收回并通知会话。
 
 其他用法：
 
@@ -139,14 +139,31 @@ A：AstrBot `chat_usage` 表里该会话从解锁时刻起的 `token_input_other
 **Q：改完设置要重启吗？**
 A：不用，设置页保存后立即生效；只有改插件代码才需要重载插件。
 
-## 更新日志
+## 安装方式
 
-- **1.1.0**：新增可视化设置页、时段预设、逐段提示语、紧急对话（token 额度 + 自动恢复）、补班周末开关、`/workhour` 状态指令。
-- **1.0.0**：工作日高峰拦截、节假日日历缓存、固定提示语、管理员豁免。
+**方式一：AstrBot 插件市场（推荐）**
+
+打开 AstrBot WebUI → 插件管理 → 搜索「工作日高峰限流」或 `astrbot_plugin_workhour_guard` → 点安装，跟着 AstrBot 一起更新。
+
+**方式二：让 Agent 帮你装**
+
+把这句话丢给你的 Agent（Claude Code、Codex、Cursor、DeepSeek Harness 等都行）：
+
+```
+帮我从 https://github.com/Xinghe607/astrbot_plugin_workhour_guard 安装 astrbot_plugin_workhour_guard 插件到 AstrBot 的 data/plugins/ 目录并启用
+```
+
+Agent 会 clone 仓库、放进插件目录、重载插件。
+
+**方式三：手动安装**
+
+1. 下载本仓库：GitHub 页面点 **Code → Download ZIP**，或 `git clone https://github.com/Xinghe607/astrbot_plugin_workhour_guard`。
+2. 把解压出的 `astrbot_plugin_workhour_guard` 目录整个放进 `AstrBot/data/plugins/`。
+3. 重启 AstrBot（或在 WebUI「插件管理」里启用）。
+4. 打开「插件页 → 工作日高峰限流」调整设置。
+
+依赖 `aiohttp`、`sqlalchemy` 随 AstrBot 自带，无需额外安装。
 
 ## 许可
 
 MIT
-
-## 作者声明
-本插件完全开源，由作者本人，DeepSeek V4.1 Flash，Xing4.1-Preview共同编写。
