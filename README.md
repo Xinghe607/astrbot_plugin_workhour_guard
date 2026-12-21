@@ -147,13 +147,13 @@ A：不用，设置页保存后立即生效；只有改插件代码才需要重�
 
 **方式二：让 Agent 帮你装**
 
-把这句话丢给你的 Agent（Claude Code、Codex、Cursor、DeepSeek Harness 等都行）：
+向你的Agent发送如下话术（Claude Code、Codex、Cursor、DeepSeek Harness 等都行）：
 
 ```
 帮我从 https://github.com/Xinghe607/astrbot_plugin_workhour_guard 安装 astrbot_plugin_workhour_guard 插件到 AstrBot 的 data/plugins/ 目录并启用
 ```
 
-Agent 会 clone 仓库、放进插件目录、重载插件。
+Agent会自动安装完成，理论无需手动操作。
 
 **方式三：手动安装**
 
@@ -164,6 +164,16 @@ Agent 会 clone 仓库、放进插件目录、重载插件。
 
 依赖 `aiohttp`、`sqlalchemy` 随 AstrBot 自带，无需额外安装。
 
+## 关于（About）
+
+- **作者**：Xinghe607。本插件由作者本人与 DeepSeek V4.1 Flash、Xing4.1-Preview 共同编写，完全开源。
+- **协议**：MIT，源码与 Issue 都在本仓库，欢迎提交建议，我们会努力改进。
+- **灵感**：高峰时段时，余额往往跑得飞快，为了让机器人“活”久一点，做了这个插件。
+- **范围**：拦截时段会拦截向此API Key的所有请求，并发送固定话术，理论不消耗Token，默认不限制管理员的请求；拦截时段外的请求正常。
+
 ## 许可
 
 MIT
+
+## 作者声明
+本插件完全开源，由作者本人，DeepSeek V4.1 Flash，Xing4.1-Preview共同编写。
